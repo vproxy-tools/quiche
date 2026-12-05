@@ -161,6 +161,15 @@ pub extern "C" fn quiche_h3_event_type(ev: &h3::Event) -> u32 {
 }
 
 #[no_mangle]
+pub extern "C" fn quiche_h3_event_reset_error(ev: &h3::Event) -> u64 {
+    match ev {
+        h3::Event::Reset(err) => *err,
+
+        _ => 0,
+    }
+}
+
+#[no_mangle]
 pub extern "C" fn quiche_h3_event_for_each_header(
     ev: &h3::Event,
     cb: extern "C" fn(

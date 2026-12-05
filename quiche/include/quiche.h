@@ -1183,6 +1183,9 @@ int64_t quiche_h3_conn_poll(quiche_h3_conn *conn, quiche_conn *quic_conn,
 // Returns the type of the event.
 enum quiche_h3_event_type quiche_h3_event_type(quiche_h3_event *ev);
 
+// Returns the application error code for a Reset event, or zero for other events.
+uint64_t quiche_h3_event_reset_error(const quiche_h3_event *ev);
+
 // Iterates over the headers in the event.
 //
 // The `cb` callback will be called for each header in `ev`. `cb` should check
