@@ -78,6 +78,26 @@ pub extern "C" fn quiche_h3_config_enable_extended_connect(
 }
 
 #[no_mangle]
+pub extern "C" fn quiche_h3_config_set_additional_settings(
+    config: &mut h3::Config, ids: *const u64, values: *const u64, len: size_t,
+) -> c_int {
+    let settings: Vec<(u64, u64)> = if len == 0 {
+        Vec::new()
+    } else {
+        if ids.is_null() || values.is_null() {
+            return -1;
+        }
+        let ids = unsafe { slice::from_raw_parts(ids, len) };
+        let values = unsafe { slice::from_raw_parts(values, len) };
+        ids.iter().copied().zip(values.iter().copied()).collect()
+    };
+    match config.set_additional_settings(settings) {
+        Ok(_) => 0,
+        Err(_) => -2,
+    }
+}
+
+#[no_mangle]
 pub extern "C" fn quiche_h3_config_set_max_priority_update_size(
     config: &mut h3::Config, v: u64,
 ) {

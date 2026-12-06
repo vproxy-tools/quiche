@@ -1152,6 +1152,15 @@ void quiche_h3_config_set_qpack_blocked_streams(quiche_h3_config *config, uint64
 // Sets the `SETTINGS_ENABLE_CONNECT_PROTOCOL` setting.
 void quiche_h3_config_enable_extended_connect(quiche_h3_config *config, bool enabled);
 
+// Sets additional HTTP/3 SETTINGS pairs (e.g. WebTransport related settings).
+// `ids` and `values` must each point to `len` entries. Returns 0 on success,
+// or a negative value when the settings are invalid or conflict with the
+// settings managed by quiche itself.
+int quiche_h3_config_set_additional_settings(quiche_h3_config *config,
+                                             const uint64_t *ids,
+                                             const uint64_t *values,
+                                             size_t len);
+
 // Sets the maximum size for the payload of PRIORITY_UPDATE frames.
 void quiche_h3_config_set_max_priority_update_size(quiche_h3_config *config, uint64_t v);
 
